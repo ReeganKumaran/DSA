@@ -24,4 +24,11 @@ var findMaxProfit = function(prices) {
     }
     return maxProfit;
 };
-console.log(maxProfit([1, 2, 5, 3, 1, 5, 7, 8, 3]))
+
+module.exports = findMaxProfit;
+
+if (require.main === module) {
+    console.log(findMaxProfit([1, 2, 5, 3, 1, 5, 7, 8, 3])); // 7
+    console.log(findMaxProfit([7, 6, 4, 3, 1]));             // 0
+}
+

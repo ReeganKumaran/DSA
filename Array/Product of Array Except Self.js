@@ -22,6 +22,10 @@ var productExceptSelf = function(nums) {
         temp *= nums[i];
     }
     return answer;
-
 };
-productExceptSelf([5,3,6,7])
+
+module.exports = productExceptSelf;
+
+if (require.main === module) {
+    console.log(productExceptSelf([1, 2, 3, 4])); // [24, 12, 8, 6]
+}

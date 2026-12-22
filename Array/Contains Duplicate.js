@@ -9,15 +9,21 @@
  * @return {boolean}
  */
 var containsDuplicate = function(nums) {
-    const seen = Object.create(null)
-    for(let i = 0; i < nums.length; i++){
-        if (typeof nums[i] !== "number") throw Error(`In a array ${nums[i]} is not a number`);
-        if(seen[nums[i]] != true){
-            seen[nums[i]] = true
+    if (!Array.isArray(nums)) throw new TypeError("nums must be an array");
+    const seen = new Set();
+    for (let i = 0; i < nums.length; i++) {
+        if (typeof nums[i] !== "number") {
+            throw new TypeError(`nums[${i}] (${JSON.stringify(nums[i])}) is not a number`);
         }
-        else return true
+        if (seen.has(nums[i])) return true;
+        seen.add(nums[i]);
     }
-    // console.log(seen)
-    return false
+    return false;
 };
-console.log(containsDuplicate([1,2,4,5,6,1, "1"]));
+
+module.exports = containsDuplicate;
+
+if (require.main === module) {
+    console.log(containsDuplicate([1, 2, 4, 5, 6, 1])); // true
+    console.log(containsDuplicate([1, 2, 3, 4]));       // false
+}
